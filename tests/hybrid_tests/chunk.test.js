@@ -1,4 +1,4 @@
-import chunk from '../src/chunk.js';
+import chunk from '../../src/chunk.js';
 
 describe('chunk.js - Product Search and Filtering', () => {
 
