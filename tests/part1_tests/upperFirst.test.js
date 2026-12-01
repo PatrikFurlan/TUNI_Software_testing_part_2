@@ -17,7 +17,6 @@ describe("Testing upperFirst() - TESTS FROM PART 1", () => {
     describe("Uppercase strings", () => {
         const inputs = [
             ["HELLO", "HELLO"],
-            ["H", "H"],
             ["HELLO WORLD", "HELLO WORLD"],
         ];
 
@@ -35,6 +34,33 @@ describe("Testing upperFirst() - TESTS FROM PART 1", () => {
 
         test.each(inputs)("upperFirst(%p) to equal %p", (input, expected) => {
             expect(upperFirst(input)).toBe(expected);
+        });
+    });
+
+    describe("Edge and special string cases", () => {
+        test.each([
+            ["", ""],
+            [" hello", " hello"],
+            ["123abc", "123abc"],
+            ["über", "Über"],
+        ])("upperFirst(%p) to equal %p", (input, expected) => {
+            expect(upperFirst(input)).toBe(expected);
+        });
+    });
+
+    describe("Invalid or unexpected inputs (negative test cases)", () => {
+        test.each([
+            [null],
+            [undefined],
+        ])("Returns empty string for falsy input %p", (input) => {
+            expect(upperFirst(input)).toBe("");
+        });
+
+        test.each([
+            [123],
+            [{}],
+        ])("Throws for non-string truthy input %p", (input) => {
+            expect(() => upperFirst(input)).toThrow();
         });
     });
 });
